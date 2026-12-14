@@ -1,0 +1,10 @@
+.git
+.github
+.vscode
+.env
+*.env
+logs/
+*.log
+co2-monitor-swagger.png
+README.md
+*docker-compose.yaml

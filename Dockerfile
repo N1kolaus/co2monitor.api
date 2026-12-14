@@ -1,17 +1,29 @@
-# Verwende das offizielle Go-Image als Basis
-FROM golang:1.21
+# Stage 1: Build
+FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS builder
 
-# Setze das Arbeitsverzeichnis innerhalb des Containers
+ARG TARGETOS
+ARG TARGETARCH
+
 WORKDIR /app
 
-# Kopiere die Go-Anwendungsquelle in das Arbeitsverzeichnis
+# Cache Go modules
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy source and build static binary
 COPY . .
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -ldflags="-s -w" -o main .
 
-# Kompiliere die Go-Anwendung
-RUN go build -o main .
+# Stage 2: Runtime
+FROM alpine:3.21
 
-# Exponiere den Port, auf dem die Anwendung lauschen wird
+RUN apk --no-cache add ca-certificates tzdata
+
+WORKDIR /app
+
+COPY --from=builder /app/main .
+RUN mkdir -p /app/logs
+
 EXPOSE 8080
 
-# Starte die Go-Anwendung
 CMD ["./main"]

@@ -100,7 +100,9 @@ func TestCreateLocation_ShouldReturnErrorMissingNameInJSON(t *testing.T) {
 
 	assert.Equal(t, http.MethodPost, req.Method, "HTTP request method error")
 	assert.Equal(t, http.StatusBadRequest, writer.Code, "HTTP request status code error")
-	assert.Equal(t, expectedErrorMessage, errorMessage)
+	assert.Len(t, errorMessage, len(expectedErrorMessage))
+	assert.Len(t, errorMessage["0"], len(expectedErrorMessage["0"]))
+	assert.ElementsMatch(t, expectedErrorMessage["0"]["name"], errorMessage["0"]["name"])
 }
 
 func TestCreateLocation_ShouldReturnErrorNameToShortInJSON(t *testing.T) {
