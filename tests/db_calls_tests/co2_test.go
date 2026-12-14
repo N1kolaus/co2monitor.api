@@ -45,10 +45,10 @@ func TestGetCo2DataByTimeFrame_ShouldReturnLastTwoValues(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, 2, len(newData))
 	assert.Equal(t, 2, len(result))
-	assert.Equal(t, result[0].CO2, newData[0].CO2)
-	assert.Equal(t, result[0].Temp, newData[0].Temp)
-	assert.Equal(t, result[1].CO2, newData[1].CO2)
-	assert.Equal(t, result[1].Temp, newData[1].Temp)
+	assert.Equal(t, newData[1].CO2, result[0].CO2)
+	assert.Equal(t, newData[1].Temp, result[0].Temp)
+	assert.Equal(t, newData[0].CO2, result[1].CO2)
+	assert.Equal(t, newData[0].Temp, result[1].Temp)
 }
 
 func TestGetCo2DataByTimeFrame_ShouldReturnEmptyList(t *testing.T) {

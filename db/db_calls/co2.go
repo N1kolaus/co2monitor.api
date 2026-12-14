@@ -11,7 +11,7 @@ import (
 func GetCo2DataByTimeFrame(db *gorm.DB, locationId string, hours time.Duration) ([]models.Co2Data, error) {
 	var co2Data []models.Co2Data
 
-	err := db.Where("location_id = ? AND created_at > ?", locationId, time.Now().Add(-hours)).Find(&co2Data).Error
+	err := db.Order("created_at asc").Where("location_id = ? AND created_at > ?", locationId, time.Now().Add(-hours)).Find(&co2Data).Error
 
 	return co2Data, err
 }
